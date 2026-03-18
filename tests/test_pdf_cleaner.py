@@ -92,7 +92,9 @@ def test_pdf_cleaner_marks_headings(monkeypatch: pytest.MonkeyPatch) -> None:
         height=800.0,
         words=[
             _word("Annual", top=120.0, bottom=155.0, x0=40.0, size=15.0, fontname="Helvetica-Bold"),
-            _word("Report", top=120.0, bottom=155.0, x0=120.0, size=15.0, fontname="Helvetica-Bold"),
+            _word(
+                "Report", top=120.0, bottom=155.0, x0=120.0, size=15.0, fontname="Helvetica-Bold"
+            ),
             _word("Overview", top=220.0, bottom=250.0, x0=40.0, size=10.0),
             _word("details", top=220.0, bottom=250.0, x0=120.0, size=10.0),
         ],
@@ -128,7 +130,15 @@ def test_pdf_cleaner_handles_multicolumn_layout(monkeypatch: pytest.MonkeyPatch)
         width=800.0,
         height=600.0,
         words=[
-            _word("安装说明", top=80.0, bottom=92.0, x0=80.0, x1=160.0, size=14.0, fontname="Helvetica-Bold"),
+            _word(
+                "安装说明",
+                top=80.0,
+                bottom=92.0,
+                x0=80.0,
+                x1=160.0,
+                size=14.0,
+                fontname="Helvetica-Bold",
+            ),
             _word(
                 "步骤一、接通电源，将按摩椅座架下方的电源开关按至“I”的位置，按",
                 top=100.0,
@@ -137,9 +147,26 @@ def test_pdf_cleaner_handles_multicolumn_layout(monkeypatch: pytest.MonkeyPatch)
                 x1=320.0,
                 size=10.0,
             ),
-            _word("摩椅自动调节到复位状态。", top=115.0, bottom=123.0, x0=80.0, x1=220.0, size=10.0),
-            _word("产品移动说明", top=80.0, bottom=92.0, x0=420.0, x1=520.0, size=14.0, fontname="Helvetica-Bold"),
-            _word("拖起小腿垫，将椅背倾斜约45度。", top=100.0, bottom=108.0, x0=420.0, x1=640.0, size=10.0),
+            _word(
+                "摩椅自动调节到复位状态。", top=115.0, bottom=123.0, x0=80.0, x1=220.0, size=10.0
+            ),
+            _word(
+                "产品移动说明",
+                top=80.0,
+                bottom=92.0,
+                x0=420.0,
+                x1=520.0,
+                size=14.0,
+                fontname="Helvetica-Bold",
+            ),
+            _word(
+                "拖起小腿垫，将椅背倾斜约45度。",
+                top=100.0,
+                bottom=108.0,
+                x0=420.0,
+                x1=640.0,
+                size=10.0,
+            ),
             _word("注意:", top=115.0, bottom=123.0, x0=420.0, x1=460.0, size=10.0),
         ],
     )

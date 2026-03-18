@@ -53,14 +53,19 @@ def test_loader_pipeline_happy_path(tmp_path: Path) -> None:
     embeddings = [[0.1, 0.2], [0.3, 0.4]]
     embedding_client = DummyEmbeddingClient(results=[embeddings])
     writer = DummyPostgresWriter()
-    loader = EmbeddingLoader(embedding_client=embedding_client, postgres_writer=writer, batch_size=4, dead_letter_dir=tmp_path / "dead")
+    loader = EmbeddingLoader(
+        embedding_client=embedding_client,
+        postgres_writer=writer,
+        batch_size=4,
+        dead_letter_dir=tmp_path / "dead",
+    )
 
     loader.run(jsonl_path)
 
     assert writer.upsert_args is not None
     assert all("embedding" in chunk for chunk in writer.upsert_args)
     assert writer.sanity_args == ("doc", len(chunks))
-    dead_letter_files = list((tmp_path / "dead").glob("*") )
+    dead_letter_files = list((tmp_path / "dead").glob("*"))
     assert not dead_letter_files
 
 
@@ -75,7 +80,12 @@ def test_loader_handles_embedding_failures(tmp_path: Path) -> None:
 
     embedding_client = DummyEmbeddingClient(results=[[[0.5, 0.6]], [[0.7, 0.8]]], fail_once=True)
     writer = DummyPostgresWriter()
-    loader = EmbeddingLoader(embedding_client=embedding_client, postgres_writer=writer, batch_size=1, dead_letter_dir=tmp_path / "dead")
+    loader = EmbeddingLoader(
+        embedding_client=embedding_client,
+        postgres_writer=writer,
+        batch_size=1,
+        dead_letter_dir=tmp_path / "dead",
+    )
 
     loader.run(jsonl_path)
 

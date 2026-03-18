@@ -12,14 +12,11 @@ from typing import Iterable, List, Optional
 
 import requests
 from requests import RequestException
+
 try:
-    from tenacity import (
-        RetryError,
-        retry,
-        stop_after_attempt,
-        wait_exponential,
-    )
+    from tenacity import RetryError, retry, stop_after_attempt, wait_exponential
 except ImportError:  # pragma: no cover - fallback when tenacity unavailable
+
     class RetryError(Exception):
         """Fallback retry error raised when retries are exhausted."""
 
@@ -60,6 +57,7 @@ except ImportError:  # pragma: no cover - fallback when tenacity unavailable
             return wrapper
 
         return decorator
+
 
 LOGGER = logging.getLogger(__name__)
 
@@ -159,7 +157,9 @@ class EmbeddingClient:
                 try:
                     batch_results.append(self._call_section_api(text))
                 except RetryError as exc:
-                    raise EmbeddingClientError("Section title generation failed after retries") from exc
+                    raise EmbeddingClientError(
+                        "Section title generation failed after retries"
+                    ) from exc
             results.extend(batch_results)
         return results
 
@@ -395,9 +395,7 @@ class EmbeddingClient:
                     ),
                     encoding="utf-8",
                 )
-            raise EmbeddingClientError(
-                f"Section API error: {response.status_code} {response.text}"
-            )
+            raise EmbeddingClientError(f"Section API error: {response.status_code} {response.text}")
 
         try:
             data = response.json()

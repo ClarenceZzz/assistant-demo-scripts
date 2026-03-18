@@ -24,4 +24,3 @@ class HTMLCleaner(_BaseFileReader):
 
 class MarkdownCleaner(_BaseFileReader):
     """Placeholder Markdown cleaner until real implementation is provided."""
-

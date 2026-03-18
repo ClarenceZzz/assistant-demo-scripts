@@ -9,7 +9,9 @@ from assistant_demo.embedders.qwen_client import EmbeddingClient, EmbeddingClien
 
 
 class DummyResponse:
-    def __init__(self, status_code: int, payload: Dict[str, Any] | None = None, text: str = "") -> None:
+    def __init__(
+        self, status_code: int, payload: Dict[str, Any] | None = None, text: str = ""
+    ) -> None:
         self.status_code = status_code
         self._payload = payload or {}
         self.text = text
@@ -21,7 +23,9 @@ class DummyResponse:
 def test_embed_success(monkeypatch: pytest.MonkeyPatch) -> None:
     captured_payloads: List[Dict[str, Any]] = []
 
-    def fake_post(url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float) -> DummyResponse:
+    def fake_post(
+        url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float
+    ) -> DummyResponse:
         captured_payloads.append(json)
         return DummyResponse(
             200,
@@ -47,7 +51,9 @@ def test_embed_success(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_embed_with_retry(monkeypatch: pytest.MonkeyPatch) -> None:
     attempts = {"count": 0}
 
-    def flaky_post(url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float) -> DummyResponse:
+    def flaky_post(
+        url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float
+    ) -> DummyResponse:
         attempts["count"] += 1
         if attempts["count"] < 3:
             return DummyResponse(500, text="temporary failure")
@@ -63,7 +69,9 @@ def test_embed_with_retry(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_embed_permanent_failure(monkeypatch: pytest.MonkeyPatch) -> None:
-    def failing_post(url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float) -> DummyResponse:
+    def failing_post(
+        url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float
+    ) -> DummyResponse:
         raise RuntimeError("network down")
 
     monkeypatch.setattr("requests.post", failing_post)
@@ -75,7 +83,9 @@ def test_embed_permanent_failure(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_embed_logs_request_and_response(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    def fake_post(url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float) -> DummyResponse:
+    def fake_post(
+        url: str, headers: Dict[str, str], json: Dict[str, Any], timeout: float
+    ) -> DummyResponse:
         return DummyResponse(
             200,
             {

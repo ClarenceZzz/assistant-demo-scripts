@@ -6,7 +6,6 @@ import re
 from dataclasses import dataclass
 from typing import List
 
-
 _HEADING_PATTERN = re.compile(r"^(?P<hashes>#{1,6})\s+.*$", re.MULTILINE)
 
 

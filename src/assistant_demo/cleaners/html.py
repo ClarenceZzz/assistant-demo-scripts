@@ -71,9 +71,7 @@ class SimpleNode:
     def decompose(self) -> None:
         if self.parent is None:
             return
-        self.parent.children = [
-            child for child in self.parent.children if child is not self
-        ]
+        self.parent.children = [child for child in self.parent.children if child is not self]
         self.parent = None
         self.children = []
 
@@ -189,9 +187,7 @@ class HtmlCleaner(BaseCleaner):
             return BeautifulSoup(html_content, "html.parser")
         return _fallback_soup(html_content)
 
-    def _strip_unwanted_nodes(
-        self, soup: Union[SimpleDocument, BeautifulSoup]
-    ) -> None:
+    def _strip_unwanted_nodes(self, soup: Union[SimpleDocument, BeautifulSoup]) -> None:
         """Remove noisy nodes such as scripts, styles and comments."""
 
         for removable in self._find_all(soup, self.TAGS_TO_REMOVE):
@@ -338,16 +334,15 @@ class HtmlCleaner(BaseCleaner):
             while len(row) < column_count:
                 row.append("")
 
-        widths = [
-            max(len(row[idx]) for row in rows)
-            for idx in range(column_count)
-        ]
+        widths = [max(len(row[idx]) for row in rows) for idx in range(column_count)]
 
         def format_row(row: Sequence[str]) -> str:
             padded = [row[idx].ljust(widths[idx]) for idx in range(column_count)]
             return "| " + " | ".join(padded) + " |"
 
-        separator = "| " + " | ".join("-" * max(widths[idx], 3) for idx in range(column_count)) + " |"
+        separator = (
+            "| " + " | ".join("-" * max(widths[idx], 3) for idx in range(column_count)) + " |"
+        )
         table_lines = [format_row(header), separator]
         for body_row in body_rows:
             table_lines.append(format_row(body_row))
@@ -546,7 +541,9 @@ class HtmlCleaner(BaseCleaner):
         if heading_text:
             for delimiter in ("|", "｜"):
                 if delimiter in heading_text:
-                    parts = [part.strip(" -—") for part in heading_text.split(delimiter) if part.strip()]
+                    parts = [
+                        part.strip(" -—") for part in heading_text.split(delimiter) if part.strip()
+                    ]
                     if parts:
                         heading_text = parts[-1]
         else:

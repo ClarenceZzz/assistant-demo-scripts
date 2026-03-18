@@ -1,6 +1,6 @@
 {
   "base_url": "https://api.siliconflow.cn/v1/chat/completions",
   "model": "Qwen/Qwen3-8B",
-  "api_key": "sk-fvkljvsojrgknsnqftkpnjoxfqvjijitspsvalywcfblvhim",
+  "api_key": "sk-qsbfrbnsojrkaapifyzvuvfoejsxstpbbokgxngjkzsinabu",
   "timeout": 120.0
 }

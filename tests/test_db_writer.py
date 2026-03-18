@@ -74,7 +74,9 @@ def test_upsert_chunks_success(writer: PostgresWriter) -> None:
 
     rows = _fetch_all("doc-success")
     assert len(rows) == 3
-    for (chunk_id, document_id, content, embedding_text, metadata_text), original in zip(rows, chunks):
+    for (chunk_id, document_id, content, embedding_text, metadata_text), original in zip(
+        rows, chunks
+    ):
         assert document_id == "doc-success"
         assert content == original["content"]
         metadata = json.loads(metadata_text)

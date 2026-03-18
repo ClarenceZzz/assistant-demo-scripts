@@ -26,8 +26,7 @@ def test_chunking_pipeline_complex_doc(monkeypatch: pytest.MonkeyPatch) -> None:
     document_content = (
         "## 引言\n"
         "这是一段简介内容，用于说明文档背景。\n"
-        "## 深度解析\n"
-        + "详细内容。" * 50  # force recursive splitting
+        "## 深度解析\n" + "详细内容。" * 50  # force recursive splitting
     )
     result = chunker.chunk(
         document_content=document_content,
@@ -38,12 +37,10 @@ def test_chunking_pipeline_complex_doc(monkeypatch: pytest.MonkeyPatch) -> None:
     assert len(result) >= 2
     assert result[0]["metadata"]["section"] == "引言"
     assert all(chunk["metadata"]["title"] == "示例文档" for chunk in result)
-    assert [chunk["metadata"]["chunk_index"] for chunk in result] == list(
-        range(len(result))
-    )
-    assert [
-        chunk["chunk_id"] for chunk in result
-    ] == [f"DOC001-{idx}" for idx in range(len(result))]
+    assert [chunk["metadata"]["chunk_index"] for chunk in result] == list(range(len(result)))
+    assert [chunk["chunk_id"] for chunk in result] == [
+        f"DOC001-{idx}" for idx in range(len(result))
+    ]
     assert calls  # recursive splits should trigger LLM for overflow segments
     assert any(
         chunk["metadata"]["section"] == "深度解析" for chunk in result

@@ -49,7 +49,12 @@ class EmbeddingLoader:
                 embeddings = self.embedding_client.embed([chunk["content"] for chunk in batch])
             except EmbeddingClientError as exc:
                 failed_count += len(batch)
-                LOGGER.error("Embedding failed for document %s batch of size %s: %s", document_id, len(batch), exc)
+                LOGGER.error(
+                    "Embedding failed for document %s batch of size %s: %s",
+                    document_id,
+                    len(batch),
+                    exc,
+                )
                 self._write_dead_letters(document_id, batch, str(exc))
                 continue
 

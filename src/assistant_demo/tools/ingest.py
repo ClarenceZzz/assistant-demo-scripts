@@ -165,9 +165,7 @@ def ingest_document(
 def parse_args() -> argparse.Namespace:
     """Parse CLI arguments for the ingestion script."""
 
-    parser = argparse.ArgumentParser(
-        description="Run the ingestion pipeline (clean + chunk)."
-    )
+    parser = argparse.ArgumentParser(description="Run the ingestion pipeline (clean + chunk).")
     parser.add_argument(
         "--input-file",
         required=True,

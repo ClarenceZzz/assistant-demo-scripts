@@ -11,4 +11,3 @@ class BaseCleaner(ABC):
     @abstractmethod
     def clean(self, file_path: str) -> str:
         """Clean the provided file and return normalized text output."""
-

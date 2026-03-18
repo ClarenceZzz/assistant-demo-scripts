@@ -89,11 +89,7 @@ class Chunker:
         for semantic_block in semantic_blocks:
             heading = _extract_section_heading(semantic_block)
             base_section = heading or ""
-            block_content = (
-                _strip_heading_from_block(semantic_block)
-                if heading
-                else semantic_block
-            )
+            block_content = _strip_heading_from_block(semantic_block) if heading else semantic_block
             block_segments = self._split_if_oversized(
                 original=semantic_block,
                 content=block_content,
